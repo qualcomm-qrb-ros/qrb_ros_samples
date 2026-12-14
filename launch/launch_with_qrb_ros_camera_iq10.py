@@ -101,6 +101,7 @@ def generate_launch_description():
         package='sample_face_detection',  # Replace with the actual package name
         executable='qrb_ros_face_detector',  # Replace with the actual executable name
         output='screen',  # Output logs to terminal
+        parameters=[{'model_path': model_path}],
     )
 
     return LaunchDescription([
