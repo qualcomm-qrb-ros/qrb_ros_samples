@@ -38,14 +38,14 @@ add_executable(qrb_ros_arm_pick_place src/qrb_ros_arm_pick_place.cpp)
 # Link dependencies
 if(BUILD_ENV STREQUAL "NATIVE")
   message(STATUS "Linking native libraries")
-  ament_target_dependencies(qrb_ros_arm_pick_place
-      moveit_msgs
-      moveit_ros_planning_interface
-      rclcpp
-      geometry_msgs
-      trajectory_msgs
-      std_msgs
-      eigen_stl_containers
+  target_link_libraries(qrb_ros_arm_pick_place
+    ${moveit_msgs_TARGETS}
+    ${moveit_ros_planning_interface_TARGETS}
+    rclcpp::rclcpp
+    ${geometry_msgs_TARGETS}
+    ${trajectory_msgs_TARGETS}
+    ${std_msgs_TARGETS}
+    ${eigen_stl_containers_TARGETS}
   )
 endif()
 
