@@ -35,9 +35,9 @@ Details workflow <img src="./resource/workflow.png" style="zoom:75%;" />
 
 ## ⚓ Used ROS Topics 
 
-| ROS Topic      |           Type          | Published By|
-| -------------- | ----------------------- | ----------- |
-| `/qrb_speaker` | `std_msgs::msg::String` | qrb ros tts |
+| ROS Topic      | Type                    | Published By |
+| -------------- | ----------------------- | ------------ |
+| `/qrb_speaker` | `std_msgs::msg::String` | qrb ros tts  |
 
 ## 🎯 Supported targets
 
@@ -52,9 +52,10 @@ Details workflow <img src="./resource/workflow.png" style="zoom:75%;" />
   </tr>
   <tr>
     <th>USB Sound Support</th>
-    <td>Wheeltec V20 USB SOUND</td>
+    <td>USB Speaker(example: Wheeltec V20 USB SOUND)</td>
   </tr>
 </table>
+
 
 
 
@@ -64,14 +65,16 @@ Details workflow <img src="./resource/workflow.png" style="zoom:75%;" />
 <details>
   <summary>Build from source details</summary>
 
-Prepare Model
+Download Model from  AI Hub: https://aihub.qualcomm.com/iot/models/melotts_en?searchTerm=TTS,unzip . Models include bert_en_tokenizer.bin, bert_normalizer.bin, bert_wrapper.bin, encoder.bin, flow.bin, decoder.bin
 
 ```
-sudo mkdir /home/ubuntu/qnn_bin
-cd /home/ubuntu/qnn_bin
-# download model from AI Hub: https://aihub.qualcomm.com/iot/models/melotts_en?searchTerm=TTS, please follow below image to select device
-# Models include bert_en_tokenizer.bin, bert_normalizer.bin, bert_wrapper.bin, encoder.bin, flow.bin, decoder.bin
-scp all models to ubuntu@{wlan ip}:/home/ubuntu/qnn_bin
+sudo mkdir /opt/model 
+cd /opt/model
+
+#for IQ9
+wget https://qaihub-public-assets.s3.us-west-2.amazonaws.com/qai-hub-models/models/melotts_en/releases/v0.62.2/melotts_en-voice_ai-mixed_with_float-qualcomm_qcs9075.zip
+unzip melotts_en-voice_ai-mixed_with_float-qualcomm_qcs9075.zip
+mv melotts_en-voice_ai-mixed_with_float-qualcomm_qcs9075/* .
 ```
 ![](./resource/output.png)
 
@@ -88,10 +91,10 @@ sudo apt install -y libpulse-dev
 Download the source code and build with colcon
 
 ```bash
-source env.sh
-git clone https://github.com/qualcomm-qrb-ros/qrb_ros_samples.git
+git clone https://github.com/qualcomm-qrb-ros/qrb_ros_samples.git --branch main --single-branch --depth 1
 cd qrb_ros_samples/ai_audio/sample_tts
 colcon build
+source env.sh
 source ./install/setup.sh
 ```
 
