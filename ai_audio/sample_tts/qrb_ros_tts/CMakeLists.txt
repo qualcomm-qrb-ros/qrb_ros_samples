@@ -26,10 +26,10 @@ target_include_directories(speaker_node_component PUBLIC
   ${CMAKE_CURRENT_SOURCE_DIR}/../tts/include
 )
 
-ament_target_dependencies(speaker_node_component
-  rclcpp
-  rclcpp_components
-  std_msgs
+target_link_libraries(speaker_node_component
+  rclcpp::rclcpp
+  rclcpp_components::component
+  ${std_msgs_TARGETS}
 )
 
 target_link_libraries(speaker_node_component
@@ -45,7 +45,9 @@ target_include_directories(speaker_node PRIVATE
   ${CMAKE_CURRENT_SOURCE_DIR}/include
 )
 
-ament_target_dependencies(speaker_node rclcpp)
+target_link_libraries(speaker_node
+  rclcpp::rclcpp
+)
 
 target_link_libraries(speaker_node speaker_node_component)
 
