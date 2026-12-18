@@ -15,6 +15,7 @@ setup(
         ('share/ament_index/resource_index/packages',
             ['resource/' + package_name]),
         ('share/' + package_name + '/launch',  ['launch/launch_with_orbbec_camera.py']),
+	('share/' + package_name + '/launch',  ['launch/launch_with_qrb_ros_camera_IQ10.py']),
         ('share/' + package_name + '/launch',  ['launch/launch_with_qrb_ros_camera.py']),
     ],
     install_requires=['setuptools'],
