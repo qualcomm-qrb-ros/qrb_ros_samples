@@ -7,8 +7,8 @@ import os
 import time
 import threading
 import uuid
-from hand_palm_detector import nv12_to_bgr, resize_pad, denormalize_detections, BlazeDetector, BlazeLandmark
-from visualization import draw_detections, draw_landmarks, draw_roi, HAND_CONNECTIONS
+from sample_hand_detection.hand_palm_detector import nv12_to_bgr, resize_pad, denormalize_detections, BlazeDetector, BlazeLandmark
+from sample_hand_detection.visualization import draw_detections, draw_landmarks, draw_roi, HAND_CONNECTIONS
 import rclpy
 from rclpy.node import Node
 from rclpy.executors import MultiThreadedExecutor
