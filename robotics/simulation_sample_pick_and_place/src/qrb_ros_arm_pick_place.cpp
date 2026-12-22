@@ -1,7 +1,7 @@
 // Copyright (c) 2025 Qualcomm Innovation Center, Inc. All rights reserved.
 // SPDX-License-Identifier: BSD-3-Clause-Clear
 
-#include <moveit/move_group_interface/move_group_interface.h>
+#include <moveit/move_group_interface/move_group_interface.hpp>
 
 #include <cmath>  // For M_PI
 #include <geometry_msgs/msg/pose_stamped.hpp>

@@ -38,14 +38,17 @@ add_executable(qrb_ros_arm_pick_place src/qrb_ros_arm_pick_place.cpp)
 # Link dependencies
 if(BUILD_ENV STREQUAL "NATIVE")
   message(STATUS "Linking native libraries")
+  # ament_target_dependencies() was removed in ament_cmake 2.8.x (ROS 2 Lyrical).
+  # Use modern CMake target linking. These namespaced targets and ${<pkg>_TARGETS}
+  # variables are also available on Jazzy, so this remains backward compatible.
   target_link_libraries(qrb_ros_arm_pick_place
-    ${moveit_msgs_TARGETS}
-    ${moveit_ros_planning_interface_TARGETS}
-    rclcpp::rclcpp
-    ${geometry_msgs_TARGETS}
-    ${trajectory_msgs_TARGETS}
-    ${std_msgs_TARGETS}
-    ${eigen_stl_containers_TARGETS}
+      moveit_ros_planning_interface::moveit_ros_planning_interface
+      rclcpp::rclcpp
+      ${moveit_msgs_TARGETS}
+      ${geometry_msgs_TARGETS}
+      ${trajectory_msgs_TARGETS}
+      ${std_msgs_TARGETS}
+      ${eigen_stl_containers_TARGETS}
   )
 endif()
 
