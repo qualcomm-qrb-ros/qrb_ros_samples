@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.8)
+cmake_minimum_required(VERSION 3.16)
 project(simulation_sample_pick_and_place)
 
 # Set C++ standard
