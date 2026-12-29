@@ -27,7 +27,6 @@ setup(
     maintainer_email='quic_tengf@quicinc.com',
     description='Deep Convolutional Neural Network model for depth estimation',
     license='BSD-3-Clause-Clear',
-    tests_require=['pytest'],
     entry_points={
         'console_scripts': [
             'depth_estimation_node = sample_depth_estimation.depth_estimation_node:main',
